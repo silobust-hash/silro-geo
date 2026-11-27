@@ -128,51 +128,51 @@ function buildUserPrompt(result: DiagnosisResult, bodyExcerpt: string): string {
     },
     h1Text: result.semantic.h1Text,
     h2Samples: result.semantic.h2Samples,
-    topIssues: result.topIssues.slice(0, 8),
-    bodyExcerpt: bodyExcerpt.slice(0, 2400),
+    topIssues: result.topIssues.slice(0, 6),
+    bodyExcerpt: bodyExcerpt.slice(0, 1200),
   };
 
-  return `다음 실측 데이터를 바탕으로 AEO·GEO 심층 진단을 아래 JSON 형식으로만 반환하세요.
+  return `다음 실측 데이터를 바탕으로 AEO·GEO 심층 진단을 아래 JSON 형식으로만 간결하게 반환하세요. 각 항목은 군더더기 없이 핵심 1~2문장으로 작성하세요.
 
 [실측 데이터]
-${JSON.stringify(facts, null, 2)}
+${JSON.stringify(facts)}
 
 [출력 JSON 형식]
 {
-  "executiveSummary": "대표·실무자가 10초 안에 이해하는 현재 상태와 가장 시급한 과제 2~3문장",
-  "aiEntityPerception": "현재 HTML 본문과 메타만 읽은 AI가 이 회사/기관을 어떻게 한 문장으로 요약·이해하는지",
-  "missingEntityFacts": ["AI가 이 회사를 정확히 추천하기 위해 본문·스키마에 추가로 명시해야 할 사실 3~4개"],
-  "recommendedTitle": "60자 이내 한국어 개선 title 태그 제안",
-  "recommendedDescription": "150자 이내 한국어 개선 meta description 제안",
-  "metaReason": "기존 태그 대비 무엇을 개선했는지 1~2문장",
+  "executiveSummary": "현재 상태와 가장 시급한 과제 2문장",
+  "aiEntityPerception": "현재 본문·메타만 읽은 AI가 이 회사를 요약하는 1문장",
+  "missingEntityFacts": ["추가로 명시할 핵심 사실 3개"],
+  "recommendedTitle": "55자 이내 한국어 개선 title",
+  "recommendedDescription": "140자 이내 한국어 개선 meta description",
+  "metaReason": "개선 포인트 1문장",
   "expectedQuestions": [
     {
-      "question": "잠재 고객이 ChatGPT·Perplexity·Gemini에 실제로 물을 구체적 한국어 질문",
+      "question": "잠재 고객이 AI에 물을 구체적 한국어 질문",
       "coverage": "충분 또는 부분 또는 부족",
-      "gap": "현재 페이지에서 부족하거나 보강할 핵심 정보 1문장"
+      "gap": "보강할 핵심 정보 1문장"
     }
   ],
   "roadmap30Days": [
     {
       "phase": "1주차 (기반 정비)",
       "focus": "핵심 목표 한 줄",
-      "tasks": ["구체적 실행 항목 2~3개"]
+      "tasks": ["구체적 실행 항목 2개"]
     },
     {
       "phase": "2~3주차 (구조·콘텐츠)",
       "focus": "핵심 목표 한 줄",
-      "tasks": ["구체적 실행 항목 2~3개"]
+      "tasks": ["구체적 실행 항목 2개"]
     },
     {
       "phase": "4주차 (검증·확장)",
       "focus": "핵심 목표 한 줄",
-      "tasks": ["구체적 실행 항목 2~3개"]
+      "tasks": ["구체적 실행 항목 2개"]
     }
   ],
-  "tldrRewriteExample": "이 사이트 첫 화면이나 핵심 페이지 상단에 넣으면 AI 인용에 유리한 두괄식 소개 문단 2~3문장"
+  "tldrRewriteExample": "상단에 넣을 두괄식 소개 문단 2문장"
 }
 
-expectedQuestions는 반드시 5개, roadmap30Days는 반드시 3개 단계로 작성하세요.`;
+expectedQuestions는 5개, roadmap30Days는 3개 단계로 간결하게 작성하세요.`;
 }
 
 function sanitizeInsightData(raw: unknown): AiInsightData | null {
@@ -282,7 +282,7 @@ export async function generateGeminiInsight(
   }
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20000);
+  const timer = setTimeout(() => controller.abort(), 45000);
 
   try {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
@@ -308,7 +308,7 @@ export async function generateGeminiInsight(
             thinkingLevel,
           },
           responseMimeType: 'application/json',
-          maxOutputTokens: 2400,
+          maxOutputTokens: 8192,
         },
       }),
     });

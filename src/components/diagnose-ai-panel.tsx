@@ -38,14 +38,48 @@ function CoverageBadge({ coverage }: { coverage: '충분' | '부분' | '부족' 
 
 export function DiagnoseAiPanel({
   insight,
+  loading = false,
   currentTitle,
   currentDescription,
 }: {
   insight?: AiInsightResult | null;
+  loading?: boolean;
   currentTitle: string | null;
   currentDescription: string | null;
 }) {
   const [copiedField, setCopiedField] = useState<string | null>(null);
+
+  if (loading) {
+    return (
+      <Card className="border-blue-200 bg-gradient-to-br from-blue-50/70 via-white to-indigo-50/40 shadow-sm">
+        <CardContent className="p-6 sm:p-7 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span className="flex size-10 items-center justify-center rounded-xl bg-blue-600 text-white">
+                <Sparkles className="size-5 animate-pulse" aria-hidden />
+              </span>
+              <div>
+                <h3 className="text-lg font-bold text-gray-900">
+                  Gemini 4 Neon이 심층 분석을 작성 중입니다…
+                </h3>
+                <p className="text-xs text-gray-600">
+                  방금 실측한 7대 영역 결과를 바탕으로 예상 질문 5선·메타 개선안·30일 로드맵을 생성하고 있습니다.
+                </p>
+              </div>
+            </div>
+            <Badge className="bg-blue-600 text-white hover:bg-blue-600">
+              모델: gemini-4-neon
+            </Badge>
+          </div>
+          <div className="grid gap-3 md:grid-cols-3">
+            <div className="h-20 animate-pulse rounded-xl bg-blue-100/60" />
+            <div className="h-20 animate-pulse rounded-xl bg-blue-100/60" />
+            <div className="h-20 animate-pulse rounded-xl bg-blue-100/60" />
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
 
   if (!insight) return null;
 

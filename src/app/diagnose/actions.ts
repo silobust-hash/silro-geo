@@ -2,7 +2,6 @@
 
 import { headers } from 'next/headers';
 import { analyzeUrlWithExcerpt, validateExternalUrl } from '@/lib/analyzer';
-import { generateGeminiInsight } from '@/lib/gemini-advisor';
 import { sendLeadEmail } from '@/lib/lead-email';
 import { supabaseAdmin } from '@/lib/supabase';
 import type { DiagnosisResult, SuggestedPersona } from '@/lib/types';
@@ -10,7 +9,7 @@ import type { DiagnosisResult, SuggestedPersona } from '@/lib/types';
 export async function diagnoseAction(
   url: string,
   selectedPersona?: SuggestedPersona | null
-): Promise<{ success: boolean; data?: DiagnosisResult; error?: string }> {
+): Promise<{ success: boolean; data?: DiagnosisResult; bodyExcerpt?: string; error?: string }> {
   try {
     const validated = validateExternalUrl(url);
     if (!validated.ok) {
@@ -28,9 +27,6 @@ export async function diagnoseAction(
       validated.url.toString(),
       selectedPersona ?? null
     );
-
-    // Gemini 4 Neon (gemini-4-neon) 심층 진단 연동 (키 미설정/오류 시에도 실측 진단 정상 반환)
-    result.aiInsight = await generateGeminiInsight(result, bodyExcerpt, ip);
 
     // 결과 저장 (실패해도 사용자에게는 실측 결과 반환)
     try {
@@ -58,7 +54,7 @@ export async function diagnoseAction(
       console.error('[diagnose] save error:', e);
     }
 
-    return { success: true, data: result };
+    return { success: true, data: result, bodyExcerpt };
   } catch (e) {
     const message = e instanceof Error ? e.message : '알 수 없는 오류';
     if (message.toLowerCase().includes('abort')) {

@@ -119,6 +119,7 @@ export default function DiagnosePage() {
   const [url, setUrl] = useState('');
   const [persona, setPersona] = useState<'' | SuggestedPersona>('');
   const [loading, setLoading] = useState(false);
+  const [aiLoading, setAiLoading] = useState(false);
   const [loadingStep, setLoadingStep] = useState(0);
   const [result, setResult] = useState<DiagnosisResult | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -128,7 +129,7 @@ export default function DiagnosePage() {
     if (!loading) return;
     const timer = setInterval(() => {
       setLoadingStep((prev) => (prev < LOADING_STEPS.length - 1 ? prev + 1 : prev));
-    }, 1800);
+    }, 1000);
     return () => clearInterval(timer);
   }, [loading]);
 
@@ -136,17 +137,67 @@ export default function DiagnosePage() {
     if (!targetUrl.trim()) return;
     setLoadingStep(0);
     setLoading(true);
+    setAiLoading(false);
     setError(null);
     setResult(null);
     setCopiedSummary(false);
 
     const res = await diagnoseAction(targetUrl, targetPersona || null);
     if (res.success && res.data) {
-      setResult(res.data);
+      const initialResult = res.data;
+      setResult(initialResult);
+      setLoading(false);
+
+      // 2단계: Gemini 4 Neon 심층 분석 비동기 호출 (1초 만에 실측 점수를 먼저 보여준 뒤 AI 리포트 보강)
+      setAiLoading(true);
+      try {
+        const aiRes = await fetch('/api/diagnose/ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            result: initialResult,
+            bodyExcerpt: res.bodyExcerpt || '',
+          }),
+        });
+        const aiJson = await aiRes.json();
+        if (aiJson?.success && aiJson.data) {
+          setResult((prev) => (prev ? { ...prev, aiInsight: aiJson.data } : prev));
+        } else {
+          setResult((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  aiInsight: {
+                    status: 'error',
+                    model: 'gemini-4-neon',
+                    thinkingLevel: 'low',
+                    notice: aiJson?.error || 'AI 심층 분석을 불러오지 못해 기술·구조 실측 결과만 표시했습니다.',
+                  },
+                }
+              : prev
+          );
+        }
+      } catch {
+        setResult((prev) =>
+          prev
+            ? {
+                ...prev,
+                aiInsight: {
+                  status: 'error',
+                  model: 'gemini-4-neon',
+                  thinkingLevel: 'low',
+                  notice: 'AI 심층 분석 연결 중 오류가 발생해 기술·구조 실측 결과만 표시했습니다.',
+                },
+              }
+            : prev
+        );
+      } finally {
+        setAiLoading(false);
+      }
     } else {
       setError(res.error || '분석 중 오류가 발생했습니다.');
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -575,6 +626,7 @@ export default function DiagnosePage() {
           {/* Gemini 4 Neon AI Deep Analysis */}
           <DiagnoseAiPanel
             insight={result.aiInsight}
+            loading={aiLoading}
             currentTitle={result.meta.title}
             currentDescription={result.meta.description}
           />
