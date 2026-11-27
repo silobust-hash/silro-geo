@@ -12,6 +12,9 @@ type ConsultationFormProps = {
   title?: string;
   description?: string;
   submitLabel?: string;
+  diagnosisId?: string;
+  defaultWebsiteUrl?: string;
+  defaultMessage?: string;
 };
 
 export function ConsultationForm({
@@ -19,12 +22,15 @@ export function ConsultationForm({
   title = '상담글을 남겨주세요',
   description = '남겨주신 내용을 바탕으로 현재 상태와 개선 방향을 정리해 보내드립니다.',
   submitLabel = '상담글 보내기',
+  diagnosisId,
+  defaultWebsiteUrl = '',
+  defaultMessage = '',
 }: ConsultationFormProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
-  const [websiteUrl, setWebsiteUrl] = useState('');
-  const [message, setMessage] = useState('');
+  const [websiteUrl, setWebsiteUrl] = useState(defaultWebsiteUrl);
+  const [message, setMessage] = useState(defaultMessage);
   const [agreed, setAgreed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
@@ -52,6 +58,7 @@ export function ConsultationForm({
     ].filter(Boolean).join('\n\n');
 
     const result = await submitLeadAction({
+      diagnosisId,
       name,
       contact: email,
       company,

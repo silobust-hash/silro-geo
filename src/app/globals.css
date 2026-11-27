@@ -138,3 +138,9 @@
   .btn-kakao { @apply bg-[#FEE500] text-[#191600] hover:bg-[#F2DA00]; }
   .link-quiet { @apply inline-flex min-h-11 items-center text-sm font-medium text-gray-600 underline decoration-gray-300 underline-offset-4 hover:text-blue-700; }
 }
+
+@media print {
+  nav, footer, .no-print { display: none !important; }
+  main { padding-top: 0 !important; }
+  body { background: #ffffff !important; }
+}

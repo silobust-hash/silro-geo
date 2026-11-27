@@ -1,43 +1,43 @@
 'use server';
 
 import { headers } from 'next/headers';
-import { analyzeUrl } from '@/lib/analyzer';
+import { analyzeUrlWithExcerpt, validateExternalUrl } from '@/lib/analyzer';
+import { generateGeminiInsight } from '@/lib/gemini-advisor';
 import { sendLeadEmail } from '@/lib/lead-email';
 import { supabaseAdmin } from '@/lib/supabase';
-import type { DiagnosisResult } from '@/lib/types';
+import type { DiagnosisResult, SuggestedPersona } from '@/lib/types';
 
-export async function diagnoseAction(url: string): Promise<{ success: boolean; data?: DiagnosisResult; error?: string }> {
+export async function diagnoseAction(
+  url: string,
+  selectedPersona?: SuggestedPersona | null
+): Promise<{ success: boolean; data?: DiagnosisResult; error?: string }> {
   try {
-    if (!url || url.trim().length === 0) {
-      return { success: false, error: 'URL을 입력해주세요.' };
+    const validated = validateExternalUrl(url);
+    if (!validated.ok) {
+      return { success: false, error: validated.error };
     }
 
-    let cleanUrl = url.trim();
-    if (!cleanUrl.startsWith('http')) {
-      cleanUrl = 'https://' + cleanUrl;
-    }
+    const h = await headers();
+    const ip =
+      h.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+      h.get('x-real-ip') ||
+      null;
+    const userAgent = h.get('user-agent') || null;
 
+    const { result, bodyExcerpt } = await analyzeUrlWithExcerpt(
+      validated.url.toString(),
+      selectedPersona ?? null
+    );
+
+    // Gemini 4 Neon (gemini-4-neon) 심층 진단 연동 (키 미설정/오류 시에도 실측 진단 정상 반환)
+    result.aiInsight = await generateGeminiInsight(result, bodyExcerpt, ip);
+
+    // 결과 저장 (실패해도 사용자에게는 실측 결과 반환)
     try {
-      new URL(cleanUrl);
-    } catch {
-      return { success: false, error: '유효하지 않은 URL 형식입니다.' };
-    }
-
-    const result = await analyzeUrl(cleanUrl);
-
-    // 결과 저장 (실패해도 사용자에게는 결과 반환)
-    try {
-      const h = await headers();
-      const ip =
-        h.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-        h.get('x-real-ip') ||
-        null;
-      const userAgent = h.get('user-agent') || null;
-
       const { data: row, error } = await supabaseAdmin
         .from('diagnoses')
         .insert({
-          url: result.url,
+          url: result.finalUrl,
           domain: result.domain,
           total_score: result.totalScore,
           grade: result.grade,
@@ -61,8 +61,23 @@ export async function diagnoseAction(url: string): Promise<{ success: boolean; d
     return { success: true, data: result };
   } catch (e) {
     const message = e instanceof Error ? e.message : '알 수 없는 오류';
-    if (message.includes('abort')) {
-      return { success: false, error: '사이트 접속 시간이 초과되었습니다. URL을 확인해주세요.' };
+    if (message.toLowerCase().includes('abort')) {
+      return {
+        success: false,
+        error: '사이트 응답 시간이 초과되었습니다(10초). 주소가 맞는지 또는 방화벽이 접속을 지연시키는지 확인해주세요.',
+      };
+    }
+    if (message.includes('ENOTFOUND') || message.includes('fetch failed')) {
+      return {
+        success: false,
+        error: '도메인에 접속할 수 없습니다. 오타나 SSL 인증서 오류 여부를 확인해주세요.',
+      };
+    }
+    if (message.includes('HTTP 403') || message.includes('HTTP 401')) {
+      return {
+        success: false,
+        error: '대상 사이트의 보안 방화벽(WAF)이 자동 분석 접속을 차단했습니다(HTTP 403). 아래 상담으로 주소를 남겨주시면 직접 점검해드립니다.',
+      };
     }
     return { success: false, error: `분석 중 오류가 발생했습니다: ${message}` };
   }
