@@ -27,15 +27,14 @@ export function Nav() {
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-[#0F172A]/10 bg-[#FAF8F4]/95 backdrop-blur-md">
       <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="group flex min-h-11 items-center gap-3">
-          <span
-            className="relative flex size-9 shrink-0 items-center justify-center rounded-[5px] bg-[#0F172A] text-[#FAF8F4] ring-1 ring-[#B5945B]/60 transition-colors group-hover:bg-[#1E293B]"
+          <img
+            src="/brand/cpla-symbol.svg"
+            alt=""
+            width={38}
+            height={38}
+            className="size-9 shrink-0 object-contain transition-transform duration-150 group-hover:scale-[1.03]"
             aria-hidden="true"
-          >
-            <span className="pointer-events-none absolute inset-[3px] rounded-[2px] border border-[#B5945B]/45" />
-            <span className="font-serif text-[13px] font-bold tracking-[0.06em] text-[#E6D3A7]">
-              SG
-            </span>
-          </span>
+          />
           <span className="flex flex-col leading-none">
             <span className="font-serif text-[17px] font-bold tracking-[-0.02em] text-[#0F172A]">
               SilroGEO

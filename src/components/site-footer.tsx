@@ -7,14 +7,14 @@ export function SiteFooter() {
         <div className="flex flex-col gap-8 border-b border-white/10 pb-8 md:flex-row md:items-start md:justify-between">
           <div className="space-y-2.5">
             <div className="flex items-center gap-2.5">
-              <span
-                className="relative flex size-8 items-center justify-center rounded-[4px] border border-[#B5945B]/55 bg-[#1E293B]"
+              <img
+                src="/brand/cpla-symbol.svg"
+                alt=""
+                width={32}
+                height={32}
+                className="size-8 shrink-0 object-contain"
                 aria-hidden="true"
-              >
-                <span className="font-serif text-xs font-bold tracking-[0.06em] text-[#E6D3A7]">
-                  SG
-                </span>
-              </span>
+              />
               <span className="font-serif text-base font-bold text-[#FAF8F4]">SilroGEO</span>
             </div>
             <p className="text-sm text-slate-300">
