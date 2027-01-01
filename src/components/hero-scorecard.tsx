@@ -49,14 +49,14 @@ export function HeroScorecard() {
     <div className="overflow-hidden rounded-lg border border-[#0F172A]/15 bg-white shadow-[0_20px_50px_-24px_rgba(15,23,42,0.22)]">
       {/* Top Institutional Header */}
       <div className="bg-obsidian-grid border-b border-[#B5945B]/30 bg-[#0F172A] px-5 py-4 text-[#FAF8F4] sm:px-6">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-[#B5945B]" aria-hidden="true" />
-            <span className="font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-[#E6D3A7]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="size-2 shrink-0 rounded-full bg-[#B5945B]" aria-hidden="true" />
+            <span className="truncate font-mono text-[11px] font-medium tracking-[0.1em] uppercase text-[#E6D3A7]">
               AI Citation Scorecard · Preview
             </span>
           </div>
-          <span className="rounded border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[11px] tabular-nums text-slate-300">
+          <span className="shrink-0 rounded border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[11px] tabular-nums text-slate-300">
             7대 실측 기준
           </span>
         </div>
