@@ -43,7 +43,7 @@ export const PERSONAS: Record<PersonaKey, Persona> = {
     hero: {
       headline: '병원 노무·운영, AI에게 맡기고\n환자 진료에 집중하세요.',
       subhead:
-        '19년간 의료기관 노무를 다뤄온 박실로 노무사가, 병원 특유의 교대제·당직·요양보호사 처우개선비까지 AI 자동화로 정리해드립니다.',
+        '20년간 의료기관 노무를 다뤄온 박실로 노무사가, 병원 특유의 교대제·당직·요양보호사 처우개선비까지 AI 자동화로 정리해드립니다.',
       keywords: ['병원 노무관리', '요양병원 노무사', '의원 인사노무', '한의원 노무 컨설팅', '광주 병원 노무사'],
     },
     pains: [
@@ -99,7 +99,7 @@ export const PERSONAS: Record<PersonaKey, Persona> = {
     },
     metaTitle: '병원 노무 + AI 자동화 | SilroGEO',
     metaDescription:
-      '의원·종합병원·요양병원·한의원을 위한 AI경영진단 컨설팅과 AEO/GEO 최적화. 19년 경력 박실로 노무사가 병원 노무·교대제·수당 계산을 AI로 자동화합니다.',
+      '의원·종합병원·요양병원·한의원을 위한 AI경영진단 컨설팅과 AEO/GEO 최적화. 20년 경력 박실로 노무사가 병원 노무·교대제·수당 계산을 AI로 자동화합니다.',
   },
 
   construction: {
@@ -179,7 +179,7 @@ export const PERSONAS: Record<PersonaKey, Persona> = {
     hero: {
       headline: '대표 혼자 다 챙기던 회사,\nAI에게 절반을 맡기세요.',
       subhead:
-        '체계 부족한 중소기업·스타트업을 위해, 19년 경력 박실로 노무사가 노무·인사·총무·문서를 AI로 자동화하고 AEO/GEO로 회사를 알립니다.',
+        '체계 부족한 중소기업·스타트업을 위해, 20년 경력 박실로 노무사가 노무·인사·총무·문서를 AI로 자동화하고 AEO/GEO로 회사를 알립니다.',
       keywords: ['중소기업 AI 도입', '스타트업 노무', 'HR 자동화', 'AI 컨설팅', 'AEO 최적화'],
     },
     pains: [
@@ -235,7 +235,7 @@ export const PERSONAS: Record<PersonaKey, Persona> = {
     },
     metaTitle: '중소기업 AI 도입 컨설팅 | SilroGEO',
     metaDescription:
-      '중소기업·스타트업을 위한 AI경영진단 컨설팅과 AEO/GEO 최적화. 19년 경력 박실로 노무사가 노무·문서·운영을 AI로 자동화하고 회사를 AI 검색에 노출시킵니다.',
+      '중소기업·스타트업을 위한 AI경영진단 컨설팅과 AEO/GEO 최적화. 20년 경력 박실로 노무사가 노무·문서·운영을 AI로 자동화하고 회사를 AI 검색에 노출시킵니다.',
   },
 };
 
