@@ -102,9 +102,17 @@ const PURPOSE_CHANNELS = [
 const SERVICE_AREAS = [
   { "@type": "Country", name: "대한민국" },
   { "@type": "AdministrativeArea", name: "전남광주통합특별시", alternateName: ["광주광역시", "전라남도"] },
+  { "@type": "AdministrativeArea", name: "목포시" },
+  { "@type": "AdministrativeArea", name: "여수시" },
+  { "@type": "AdministrativeArea", name: "순천시" },
+  { "@type": "AdministrativeArea", name: "광양시" },
+  { "@type": "AdministrativeArea", name: "나주시" },
+  { "@type": "AdministrativeArea", name: "영암군" },
   { "@type": "AdministrativeArea", name: "전북특별자치도" },
   { "@type": "AdministrativeArea", name: "제주특별자치도" },
 ];
+
+const BING_VERIFICATION = process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -124,6 +132,7 @@ export const metadata: Metadata = {
         "a1c71b53782eb2001b5e94d982c013f01a294ebe",
         "bdac910d69b43c86080f76ec632189c4b0c13d90",
       ],
+      ...(BING_VERIFICATION ? { "msvalidate.01": BING_VERIFICATION } : {}),
     },
   },
   robots: {
