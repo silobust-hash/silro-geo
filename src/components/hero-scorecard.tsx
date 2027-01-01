@@ -46,13 +46,13 @@ export function HeroScorecard() {
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-[#0F172A]/15 bg-white shadow-[0_20px_50px_-24px_rgba(15,23,42,0.22)]">
+    <div className="w-full min-w-0 overflow-hidden rounded-lg border border-[#0F172A]/15 bg-white shadow-[0_20px_50px_-24px_rgba(15,23,42,0.22)]">
       {/* Top Institutional Header */}
-      <div className="bg-obsidian-grid border-b border-[#B5945B]/30 bg-[#0F172A] px-5 py-4 text-[#FAF8F4] sm:px-6">
+      <div className="bg-obsidian-grid border-b border-[#B5945B]/30 bg-[#0F172A] px-4 py-4 text-[#FAF8F4] sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <span className="size-2 shrink-0 rounded-full bg-[#B5945B]" aria-hidden="true" />
-            <span className="truncate font-mono text-[11px] font-medium tracking-[0.1em] uppercase text-[#E6D3A7]">
+            <span className="truncate font-mono text-[11px] font-medium tracking-[0.08em] uppercase text-[#E6D3A7] sm:tracking-[0.1em]">
               AI Citation Scorecard · Preview
             </span>
           </div>
@@ -60,14 +60,14 @@ export function HeroScorecard() {
             7대 실측 기준
           </span>
         </div>
-        <div className="mt-3 flex items-end justify-between gap-4">
-          <div>
+        <div className="mt-3 flex items-end justify-between gap-3 sm:gap-4">
+          <div className="min-w-0">
             <p className="text-xs text-slate-400">표준 진단 리포트 예시</p>
-            <p className="mt-0.5 font-serif text-lg font-bold text-[#FAF8F4]">
+            <p className="mt-0.5 font-serif text-base font-bold text-[#FAF8F4] sm:text-lg">
               AEO·GEO 기술 정합성 지수
             </p>
           </div>
-          <div className="text-right tabular-nums">
+          <div className="shrink-0 text-right tabular-nums">
             <span className="font-serif text-3xl font-bold leading-none text-[#E6D3A7]">92</span>
             <span className="ml-1 text-xs text-slate-400">/ 100</span>
           </div>
@@ -75,20 +75,20 @@ export function HeroScorecard() {
       </div>
 
       {/* Diagnostic Dimensions */}
-      <div className="divide-y divide-[#E2E0D8]/80 px-5 py-2 sm:px-6">
+      <div className="divide-y divide-[#E2E0D8]/80 px-4 py-2 sm:px-6">
         {DIAGNOSTIC_DIMENSIONS.map((item) => (
           <div key={item.label} className="py-3.5">
-            <div className="flex items-baseline justify-between gap-2">
-              <div className="min-w-0">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold text-[#0F172A]">{item.label}</p>
-                <p className="mt-0.5 truncate text-xs text-slate-500">{item.detail}</p>
+                <p className="mt-0.5 text-xs leading-snug text-slate-500 break-words">{item.detail}</p>
               </div>
-              <div className="flex shrink-0 items-center gap-2 tabular-nums">
+              <div className="flex shrink-0 items-center gap-1.5 tabular-nums sm:gap-2">
                 <span className="inline-flex items-center gap-1 rounded bg-[#F3EFE6] px-2 py-0.5 text-[11px] font-semibold text-[#8C6D36]">
                   <CheckCircle2 className="size-3 text-[#8C6D36]" aria-hidden="true" />
                   {item.status}
                 </span>
-                <span className="w-8 text-right font-mono text-sm font-bold text-[#0F172A]">
+                <span className="w-7 text-right font-mono text-sm font-bold text-[#0F172A] sm:w-8">
                   {item.score}
                 </span>
               </div>

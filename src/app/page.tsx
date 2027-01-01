@@ -50,17 +50,17 @@ export default function HomePage() {
     <div className="bg-[#FAF8F4] text-[#0F172A]">
       {/* Hero — 2-Column B2B Intelligence Architecture */}
       <section className="bg-editorial-grid relative border-b border-[#0F172A]/12 bg-[#FAF8F4] px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
           {/* Left Column: Authoritative B2B Executive Narrative */}
-          <div>
-            <div className="mb-5 inline-flex items-center gap-2.5 border-b border-[#B5945B]/50 pb-2">
-              <span className="size-1.5 rounded-full bg-[#B5945B]" aria-hidden="true" />
-              <span className="text-xs font-semibold tracking-[0.06em] text-[#8C6D36] sm:text-[13px]">
+          <div className="min-w-0">
+            <div className="mb-5 inline-flex max-w-full items-center gap-2.5 border-b border-[#B5945B]/50 pb-2">
+              <span className="size-1.5 shrink-0 rounded-full bg-[#B5945B]" aria-hidden="true" />
+              <span className="text-xs font-semibold tracking-[0.04em] text-[#8C6D36] sm:text-[13px] sm:tracking-[0.06em]">
                 한동노무법인 대표 박실로 공인노무사 · B2B AI 경영진단
               </span>
             </div>
 
-            <h1 className="font-serif text-[2rem] font-bold leading-[1.24] tracking-[-0.025em] text-[#0F172A] sm:text-[2.6rem] lg:text-[2.95rem]">
+            <h1 className="font-serif text-[1.75rem] font-bold leading-[1.26] tracking-[-0.025em] text-[#0F172A] sm:text-[2.6rem] sm:leading-[1.24] lg:text-[2.95rem]">
               AI 검색에서 먼저 추천받고,
               <br />
               기업의 일하는 방식을 표준화합니다.
@@ -73,11 +73,11 @@ export default function HomePage() {
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link href="/diagnose" className="btn btn-primary px-7">
+              <Link href="/diagnose" className="btn btn-primary w-full px-6 sm:w-auto sm:px-7">
                 <span>무료 AEO·GEO 진단 시작</span>
-                <ArrowRight className="size-4 text-[#E6D3A7]" aria-hidden="true" />
+                <ArrowRight className="size-4 shrink-0 text-[#E6D3A7]" aria-hidden="true" />
               </Link>
-              <a href="#consultation" className="btn btn-secondary px-7">
+              <a href="#consultation" className="btn btn-secondary w-full px-6 sm:w-auto sm:px-7">
                 기업 맞춤 상담 문의
               </a>
             </div>
@@ -112,7 +112,7 @@ export default function HomePage() {
           </div>
 
           {/* Right Column: Live AI Citation Diagnostic Scorecard Preview */}
-          <div className="lg:pl-2">
+          <div className="min-w-0 lg:pl-2">
             <HeroScorecard />
           </div>
         </div>
@@ -572,8 +572,8 @@ export default function HomePage() {
 
       {/* Executive Consultation Section */}
       <section className="px-4 py-16 sm:px-6 sm:py-22" id="consultation">
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-          <div className="lg:pt-2">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+          <div className="min-w-0 lg:pt-2">
             <p className="eyebrow mb-3">Direct Advisory</p>
             <h2 className="font-serif text-2xl font-bold leading-snug text-[#0F172A] sm:text-3xl">
               현장 실무와 코드로 검증한
@@ -616,7 +616,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <Card className="rounded-lg border-[#0F172A]/15 bg-white shadow-[0_16px_40px_-24px_rgba(15,23,42,0.2)]">
+          <Card className="min-w-0 rounded-lg border-[#0F172A]/15 bg-white shadow-[0_16px_40px_-24px_rgba(15,23,42,0.2)]">
             <CardContent className="p-6 sm:p-8">
               <ConsultationForm
                 source="homepage-consultation"
@@ -632,8 +632,8 @@ export default function HomePage() {
       <section className="border-t border-[#E2E0D8] bg-white px-4 py-16 sm:px-6" id="contact">
         <div className="mx-auto max-w-4xl">
           <div className="rounded-lg border border-[#0F172A]/12 bg-[#FAF8F4] p-7 sm:p-10">
-            <div className="grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-center">
-              <div>
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-center">
+              <div className="min-w-0">
                 <p className="eyebrow mb-2">Contact Desk</p>
                 <h2 className="font-serif text-2xl font-bold text-[#0F172A]">
                   상담·자문·강의 문의
@@ -658,7 +658,7 @@ export default function HomePage() {
                   </div>
                 </div>
               </div>
-              <div className="flex flex-col gap-3">
+              <div className="flex min-w-0 flex-col gap-3">
                 <a
                   href="https://pf.kakao.com/_VNJxlb/chat"
                   target="_blank"
@@ -686,9 +686,9 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.35fr_0.65fr]">
             {/* Relocated AI노무사 Cross-Promo Card */}
-            <div className="rounded-lg border border-[#0F172A]/12 bg-white p-7 sm:p-8">
+            <div className="min-w-0 rounded-lg border border-[#0F172A]/12 bg-white p-7 sm:p-8">
               <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.08em] text-[#8C6D36]">
                 <ShieldCheck className="size-4" aria-hidden="true" />
                 <span>전국 노동정보 채널</span>
@@ -724,7 +724,7 @@ export default function HomePage() {
             </div>
 
             {/* Corporate Advisory Insight Note */}
-            <div className="flex flex-col justify-between rounded-lg border border-[#0F172A]/12 bg-white p-7 sm:p-8">
+            <div className="flex min-w-0 flex-col justify-between rounded-lg border border-[#0F172A]/12 bg-white p-7 sm:p-8">
               <div>
                 <p className="text-xs font-semibold tracking-[0.08em] text-[#8C6D36]">
                   기업자문 인사이트
