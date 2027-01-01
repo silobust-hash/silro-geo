@@ -28,7 +28,15 @@ export function Nav() {
           <Link href="/ai-consulting" className={desktopLink('/ai-consulting')} aria-current={isCurrent('/ai-consulting') ? 'page' : undefined}>AI경영진단</Link>
           <Link href="/aeo-geo" className={desktopLink('/aeo-geo')} aria-current={isCurrent('/aeo-geo') ? 'page' : undefined}>AEO/GEO</Link>
           <Link href="/diagnose" className={desktopLink('/diagnose')} aria-current={isCurrent('/diagnose') ? 'page' : undefined}>무료 진단</Link>
-          <a href="tel:010-9883-7268" className="inline-flex min-h-10 items-center text-sm font-medium text-gray-700 transition-colors hover:text-blue-700">전화 상담</a>
+          <a
+            href="https://safety.silronomu.com/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-10 items-center text-sm font-medium text-gray-700 transition-colors hover:text-blue-700"
+          >
+            산업안전 지도 ↗
+          </a>
+          <a href="tel:062-521-5678" className="inline-flex min-h-10 items-center text-sm font-medium text-gray-700 transition-colors hover:text-blue-700">전화 상담</a>
           <a
             href={KAKAO_CHAT_URL}
             target="_blank"
@@ -56,7 +64,16 @@ export function Nav() {
           <Link href="/ai-consulting" className={mobileLink('/ai-consulting')} aria-current={isCurrent('/ai-consulting') ? 'page' : undefined} onClick={() => setOpen(false)}>AI경영진단</Link>
           <Link href="/aeo-geo" className={mobileLink('/aeo-geo')} aria-current={isCurrent('/aeo-geo') ? 'page' : undefined} onClick={() => setOpen(false)}>AEO/GEO</Link>
           <Link href="/diagnose" className={mobileLink('/diagnose')} aria-current={isCurrent('/diagnose') ? 'page' : undefined} onClick={() => setOpen(false)}>무료 진단</Link>
-          <a href="tel:010-9883-7268" className="block py-3 text-base font-medium text-gray-800 border-t border-gray-50">전화 상담</a>
+          <a
+            href="https://safety.silronomu.com/"
+            target="_blank"
+            rel="noreferrer"
+            className="block py-3 text-base font-medium text-gray-800 border-t border-gray-50"
+            onClick={() => setOpen(false)}
+          >
+            산업안전 지도 ↗
+          </a>
+          <a href="tel:062-521-5678" className="block py-3 text-base font-medium text-gray-800 border-t border-gray-50">전화 상담</a>
           <a
             href={KAKAO_CHAT_URL}
             target="_blank"
