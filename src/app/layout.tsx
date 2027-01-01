@@ -15,7 +15,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_URL = "https://xn--hc0b21et01ao2a.com";
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://xn--hc0b21et01ao2a.com"
+).replace(/\/+$/, "");
 const SITE_TITLE = "SilroGEO | 박실로 노무사의 AI 검색노출·업무화";
 const SITE_DESCRIPTION =
   "박실로 공인노무사가 운영하는 AEO·GEO·AI경영진단 전문 사이트. 전국 기업을 대상으로 AI 검색 노출(ChatGPT·Perplexity·Gemini)과 업무 자동화를 진단·설계·구축하며, 광주·전남·전북·제주 지역의 실무 맥락을 함께 다룹니다.";
@@ -26,66 +28,70 @@ const OFFICIAL_MEMBER_URL = `${OFFICIAL_SITE_URL}members`;
 const OG_IMAGE = `${SITE_URL}/opengraph-image`;
 
 const PROFILE_SAME_AS = [
+  "https://www.daangn.com/kr/local-profile/%EB%B0%95%EC%8B%A4%EB%A1%9C-%EA%B3%B5%EC%9D%B8%EB%85%B8%EB%AC%B4%EC%82%AC-1djry21yd15v/",
   "https://blog.naver.com/5215678",
-  "https://www.facebook.com/people/박실로/100063776575717/",
-  "https://www.threads.net/@silrobag",
-  "https://www.instagram.com/silrobag",
+  "https://silronomusa.blogspot.com/",
+  "https://www.facebook.com/people/%EB%B0%95%EC%8B%A4%EB%A1%9C/100063776575717/",
+  "https://www.instagram.com/silrobag/",
+  "https://www.threads.com/@silrobag",
   "https://www.youtube.com/@코딩하는노무사",
-  "https://www.linkedin.com/in/실로-박-385a1a104/",
+  "https://www.linkedin.com/in/%EC%8B%A4%EB%A1%9C-%EB%B0%95-385a1a104",
+  "https://github.com/silobust-hash",
+  "https://namu.wiki/w/%EB%B0%95%EC%8B%A4%EB%A1%9C%20%EB%85%B8%EB%AC%B4%EC%82%AC",
 ];
 
 const PURPOSE_CHANNELS = [
   {
-    "@type": "WebPage",
+    "@type": "WebSite",
     "@id": "https://blog.silronomu.com/#website",
-    name: "박실로 노무 블로그",
+    name: "실로노무 블로그",
     url: "https://blog.silronomu.com/",
     description: "박실로 공인노무사의 노무 실무 해설 채널",
   },
   {
-    "@type": "WebPage",
+    "@type": "WebSite",
     "@id": "https://sanjae.silronomu.com/#website",
-    name: "산재 보상 정보 채널",
+    name: "산재·산업안전 전문 블로그",
     url: "https://sanjae.silronomu.com/",
     description: "산업재해 보상과 산재 실무 정보 채널",
   },
   {
-    "@type": "WebPage",
+    "@type": "WebSite",
     "@id": "https://ai-nomusa.kr/#website",
     name: "AI노무사",
     url: "https://ai-nomusa.kr/",
     description: "전국 노동정보와 공개 답변을 제공하는 AI노무사 채널",
   },
   {
-    "@type": "WebPage",
+    "@type": "WebSite",
     "@id": "https://xn--hc0bn7fv7j9tf6rl.net/#website",
-    name: "광주노무사 병원 노무관리",
+    name: "병의원 전문센터 (광주노무사.net)",
     url: "https://xn--hc0bn7fv7j9tf6rl.net/",
     description: "병원·의원 노무관리 정보 채널",
   },
   {
-    "@type": "WebPage",
+    "@type": "WebSite",
     "@id": "https://xn--hc0b21e4rq52a9zgfzlxub.com/#website",
-    name: "전남광주노무사",
+    name: "한동네 노무사 (전남광주노무사.com)",
     url: "https://xn--hc0b21e4rq52a9zgfzlxub.com/",
     description: "광주·전남 노무 실무 안내 채널",
   },
   {
-    "@type": "WebPage",
+    "@type": "WebSite",
     "@id": "https://edu.silronomu.com/#website",
-    name: "코딩하는 노무사 교육",
+    name: "클로드 코드 실무 교육",
     url: "https://edu.silronomu.com/",
-    description: "AI와 업무 자동화 교육 채널",
+    description: "비개발자·전문직을 위한 Claude Code 업무 자동화 교육 채널",
   },
   {
-    "@type": "WebPage",
+    "@type": "WebSite",
     "@id": "https://ai-school.silronomu.com/#website",
-    name: "AI 스쿨",
+    name: "AI업무학교",
     url: "https://ai-school.silronomu.com/",
-    description: "AI 활용 교육 채널",
+    description: "비개발자를 위한 AI 실무 입문 교육 채널",
   },
   {
-    "@type": "WebPage",
+    "@type": "WebSite",
     "@id": "https://silropanda.com/#website",
     name: "실로판다 전문서비스몰",
     url: "https://silropanda.com/",
@@ -96,9 +102,17 @@ const PURPOSE_CHANNELS = [
 const SERVICE_AREAS = [
   { "@type": "Country", name: "대한민국" },
   { "@type": "AdministrativeArea", name: "전남광주통합특별시", alternateName: ["광주광역시", "전라남도"] },
+  { "@type": "AdministrativeArea", name: "목포시" },
+  { "@type": "AdministrativeArea", name: "여수시" },
+  { "@type": "AdministrativeArea", name: "순천시" },
+  { "@type": "AdministrativeArea", name: "광양시" },
+  { "@type": "AdministrativeArea", name: "나주시" },
+  { "@type": "AdministrativeArea", name: "영암군" },
   { "@type": "AdministrativeArea", name: "전북특별자치도" },
   { "@type": "AdministrativeArea", name: "제주특별자치도" },
 ];
+
+const BING_VERIFICATION = process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -114,7 +128,11 @@ export const metadata: Metadata = {
   verification: {
     google: "Qwpq-Pk2PwUsfRT1kCYw1YjxOJzi4_E25Ib8G0cd8Tw",
     other: {
-      "naver-site-verification": "a1c71b53782eb2001b5e94d982c013f01a294ebe",
+      "naver-site-verification": [
+        "a1c71b53782eb2001b5e94d982c013f01a294ebe",
+        "bdac910d69b43c86080f76ec632189c4b0c13d90",
+      ],
+      ...(BING_VERIFICATION ? { "msvalidate.01": BING_VERIFICATION } : {}),
     },
   },
   robots: {
@@ -138,8 +156,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@silrobag",
-    creator: "@silrobag",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [OG_IMAGE],
@@ -158,7 +174,10 @@ const jsonLd = {
         "박실로 공인노무사",
         "코딩하는 노무사",
         "방법을 찾아주는 노무사",
+        "AI노무사 박실로",
+        "실로노무사",
         "Park Sillo",
+        "Park Silro",
       ],
       jobTitle: "공인노무사",
       url: "https://silronomu.com",
@@ -180,7 +199,7 @@ const jsonLd = {
         "@type": "EducationalOccupationalCredential",
         credentialCategory: "공인노무사",
         recognizedBy: {
-          "@type": "Organization",
+          "@type": "GovernmentOrganization",
           name: "고용노동부",
         },
         identifier: {
@@ -275,16 +294,12 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        <meta
-          name="naver-site-verification"
-          content="bdac910d69b43c86080f76ec632189c4b0c13d90"
-        />
-      </head>
-      <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
+      </head>
+      <body className="min-h-full flex flex-col">
         <Nav />
         <main className="flex-1 pt-16">{children}</main>
         <SiteFooter />

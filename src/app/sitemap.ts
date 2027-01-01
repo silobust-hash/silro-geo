@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
-const PRIMARY_SITE_URL = 'https://xn--hc0b21et01ao2a.com';
-const LAST_MODIFIED = new Date('2026-07-31T00:00:00.000Z');
+const PRIMARY_SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://xn--hc0b21et01ao2a.com'
+).replace(/\/+$/, '');
+const LAST_MODIFIED = new Date('2027-01-01T00:00:00.000Z');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = PRIMARY_SITE_URL;
