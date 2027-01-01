@@ -51,30 +51,30 @@ export function DiagnoseAiPanel({
 
   if (loading) {
     return (
-      <Card className="border-blue-200 bg-gradient-to-br from-blue-50/70 via-white to-indigo-50/40 shadow-sm">
-        <CardContent className="p-6 sm:p-7 space-y-4">
+      <Card className="rounded-lg border-[#0F172A]/15 bg-white shadow-none">
+        <CardContent className="space-y-4 p-6 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-blue-600 text-white">
+              <span className="flex size-10 items-center justify-center rounded-md bg-[#0F172A] text-[#E6D3A7]">
                 <Sparkles className="size-5 animate-pulse" aria-hidden />
               </span>
               <div>
-                <h3 className="text-lg font-bold text-gray-900">
+                <h3 className="font-serif text-lg font-bold text-[#0F172A]">
                   Gemini 4 Neon이 심층 분석을 작성 중입니다…
                 </h3>
-                <p className="text-xs text-gray-600">
+                <p className="text-xs text-slate-600">
                   방금 실측한 7대 영역 결과를 바탕으로 예상 질문 5선·메타 개선안·30일 로드맵을 생성하고 있습니다.
                 </p>
               </div>
             </div>
-            <Badge className="bg-blue-600 text-white hover:bg-blue-600">
+            <Badge className="rounded bg-[#0F172A] text-[#E6D3A7] hover:bg-[#0F172A]">
               모델: gemini-4-neon
             </Badge>
           </div>
           <div className="grid gap-3 md:grid-cols-3">
-            <div className="h-20 animate-pulse rounded-xl bg-blue-100/60" />
-            <div className="h-20 animate-pulse rounded-xl bg-blue-100/60" />
-            <div className="h-20 animate-pulse rounded-xl bg-blue-100/60" />
+            <div className="h-20 animate-pulse rounded-md bg-[#F3EFE6]" />
+            <div className="h-20 animate-pulse rounded-md bg-[#F3EFE6]" />
+            <div className="h-20 animate-pulse rounded-md bg-[#F3EFE6]" />
           </div>
         </CardContent>
       </Card>
@@ -95,19 +95,19 @@ export function DiagnoseAiPanel({
 
   if (insight.status !== 'ready' || !insight.data) {
     return (
-      <Card className="border-blue-200 bg-blue-50/50">
+      <Card className="rounded-lg border-[#E2E0D8] bg-[#FAF8F4]">
         <CardContent className="p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Sparkles className="size-5 text-blue-700" aria-hidden />
-              <h3 className="text-lg font-bold text-gray-900">Gemini 4 Neon AI 심층 해석</h3>
+              <Sparkles className="size-5 text-[#8C6D36]" aria-hidden />
+              <h3 className="font-serif text-lg font-bold text-[#0F172A]">Gemini 4 Neon AI 심층 해석</h3>
             </div>
-            <Badge variant="outline" className="bg-white text-blue-700 border-blue-200">
+            <Badge variant="outline" className="rounded border-[#0F172A]/20 bg-white text-[#0F172A]">
               연결 모델: {insight.model}
             </Badge>
           </div>
-          <div className="flex items-start gap-2.5 text-sm leading-relaxed text-gray-700">
-            <AlertCircle className="mt-0.5 size-4 shrink-0 text-blue-700" aria-hidden />
+          <div className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700">
+            <AlertCircle className="mt-0.5 size-4 shrink-0 text-[#8C6D36]" aria-hidden />
             <p>{insight.notice || 'AI 심층 해석을 불러오지 못해 기술·구조 7대 실측 결과만 먼저 표시했습니다.'}</p>
           </div>
         </CardContent>
@@ -119,27 +119,27 @@ export function DiagnoseAiPanel({
 
   return (
     <section className="space-y-5">
-      <Card className="border-blue-200 bg-gradient-to-br from-blue-50/80 via-white to-indigo-50/40 shadow-sm">
-        <CardContent className="p-6 sm:p-7 space-y-6">
+      <Card className="rounded-lg border-[#0F172A]/15 bg-white shadow-sm">
+        <CardContent className="space-y-6 p-6 sm:p-7">
           {/* Header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-blue-100 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E0D8] pb-4">
             <div className="flex items-center gap-2.5">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-blue-600 text-white">
+              <span className="flex size-10 items-center justify-center rounded-md bg-[#0F172A] text-[#E6D3A7]">
                 <Sparkles className="size-5" aria-hidden />
               </span>
               <div>
-                <h3 className="text-xl font-bold text-gray-900">Gemini 4 Neon AI 심층 진단</h3>
-                <p className="text-xs text-gray-600">
+                <h3 className="font-serif text-xl font-bold text-[#0F172A]">Gemini 4 Neon AI 심층 진단</h3>
+                <p className="text-xs text-slate-600">
                   공개 HTML·스키마·크롤러 실측 근거만을 바탕으로 분석했습니다
                 </p>
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <Badge className="bg-blue-600 text-white hover:bg-blue-600">
+              <Badge className="rounded bg-[#0F172A] text-[#E6D3A7] hover:bg-[#0F172A]">
                 모델: {insight.model}
               </Badge>
               {insight.cached && (
-                <Badge variant="outline" className="bg-white text-gray-600">
+                <Badge variant="outline" className="rounded bg-white text-slate-600">
                   최근 분석 캐시
                 </Badge>
               )}
@@ -147,9 +147,9 @@ export function DiagnoseAiPanel({
           </div>
 
           {/* Executive Summary */}
-          <div className="rounded-xl border border-blue-100 bg-white p-5">
-            <p className="mb-2 text-xs font-semibold text-blue-700">핵심 총평</p>
-            <p className="text-base leading-relaxed text-gray-900">{data.executiveSummary}</p>
+          <div className="rounded-md border border-[#B5945B]/35 bg-[#FAF8F4] p-5">
+            <p className="mb-2 text-xs font-semibold tracking-[0.06em] text-[#8C6D36]">핵심 총평</p>
+            <p className="text-base leading-relaxed text-[#0F172A]">{data.executiveSummary}</p>
           </div>
 
           {/* AI Entity Perception */}

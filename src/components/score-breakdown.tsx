@@ -73,7 +73,7 @@ export function ScoreBreakdown({ categories }: { categories: CategoryScore[] }) 
         <button
           type="button"
           onClick={toggleAll}
-          className="no-print inline-flex min-h-10 items-center gap-1 rounded-full border border-gray-300 bg-white px-4 text-sm font-medium text-gray-700 hover:border-blue-500 hover:text-blue-700"
+          className="no-print inline-flex min-h-10 items-center gap-1 rounded-md border border-[#0F172A]/20 bg-white px-4 text-sm font-medium text-[#0F172A] hover:border-[#0F172A] hover:bg-[#FAF8F4]"
         >
           {allExpanded ? '상세 모두 접기' : '상세 모두 펼치기'}
         </button>
@@ -83,12 +83,12 @@ export function ScoreBreakdown({ categories }: { categories: CategoryScore[] }) 
         {categories.map((cat) => {
           const pct = Math.round((cat.score / cat.maxScore) * 100);
           const color =
-            pct >= 75 ? 'text-emerald-700' : pct >= 45 ? 'text-amber-700' : 'text-red-700';
+            pct >= 75 ? 'text-emerald-700' : pct >= 45 ? 'text-[#8C6D36]' : 'text-red-700';
           const Icon = ICONS[cat.key];
           const isOpen = Boolean(expandedKeys[cat.key]);
 
           return (
-            <Card key={cat.key} className="transition-shadow hover:shadow-md">
+            <Card key={cat.key} className="rounded-lg border-[#E2E0D8] bg-white shadow-none transition-colors hover:border-[#0F172A]/35">
               <CardContent className="p-5">
                 <button
                   type="button"
@@ -98,22 +98,22 @@ export function ScoreBreakdown({ categories }: { categories: CategoryScore[] }) 
                 >
                   <div className="mb-3 flex items-start justify-between gap-3">
                     <div className="flex items-start gap-3">
-                      <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
+                      <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-md bg-[#0F172A] text-[#E6D3A7]">
                         <Icon className="size-4" aria-hidden />
                       </span>
                       <div>
-                        <p className="text-base font-bold text-gray-900">{cat.name}</p>
-                        <p className="text-xs text-gray-600">{cat.subtitle}</p>
+                        <p className="text-base font-bold text-[#0F172A]">{cat.name}</p>
+                        <p className="text-xs text-slate-600">{cat.subtitle}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="flex shrink-0 items-center gap-1.5 tabular-nums">
                       <span className={`text-lg font-bold ${color}`}>
                         {cat.score}/{cat.maxScore}
                       </span>
                       {isOpen ? (
-                        <ChevronUp className="no-print size-4 text-gray-500" aria-hidden />
+                        <ChevronUp className="no-print size-4 text-slate-500" aria-hidden />
                       ) : (
-                        <ChevronDown className="no-print size-4 text-gray-500" aria-hidden />
+                        <ChevronDown className="no-print size-4 text-slate-500" aria-hidden />
                       )}
                     </div>
                   </div>
@@ -123,7 +123,7 @@ export function ScoreBreakdown({ categories }: { categories: CategoryScore[] }) 
                     {cat.issues.length > 0 ? (
                       <span className="font-medium text-red-700">보완 필요 {cat.issues.length}건</span>
                     ) : (
-                      <span className="font-medium text-blue-700">발견된 결함 없음</span>
+                      <span className="font-medium text-[#8C6D36]">발견된 결함 없음</span>
                     )}
                   </div>
                 </button>

@@ -74,20 +74,20 @@ const DIAGNOSTIC_PILLARS = [
 function PriorityBadge({ priority }: { priority: PriorityLevel }) {
   if (priority === 'P0') {
     return (
-      <span className="inline-flex shrink-0 items-center rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-bold text-white">
+      <span className="inline-flex shrink-0 items-center rounded bg-red-700 px-2.5 py-0.5 text-xs font-bold text-white">
         P0 긴급
       </span>
     );
   }
   if (priority === 'P1') {
     return (
-      <span className="inline-flex shrink-0 items-center rounded-full bg-blue-600 px-2.5 py-0.5 text-xs font-bold text-white">
+      <span className="inline-flex shrink-0 items-center rounded bg-[#0F172A] px-2.5 py-0.5 text-xs font-bold text-[#E6D3A7]">
         P1 중요
       </span>
     );
   }
   return (
-    <span className="inline-flex shrink-0 items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-semibold text-gray-700 ring-1 ring-gray-300">
+    <span className="inline-flex shrink-0 items-center rounded bg-[#F3EFE6] px-2.5 py-0.5 text-xs font-semibold text-slate-700 ring-1 ring-[#E2E0D8]">
       P2 권장
     </span>
   );
@@ -199,6 +199,15 @@ export default function DiagnosePage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const initialUrl = new URLSearchParams(window.location.search).get('url')?.trim();
+    if (initialUrl) {
+      setUrl(initialUrl);
+      void runDiagnosis(initialUrl, '');
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -312,35 +321,35 @@ export default function DiagnosePage() {
     : '';
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#FAF8F4] text-[#0F172A]">
       {/* Hero */}
-      <section className="no-print border-b border-blue-100 bg-gradient-to-b from-blue-50 to-white px-4 py-14 sm:py-16">
+      <section className="no-print bg-editorial-grid border-b border-[#0F172A]/12 bg-[#FAF8F4] px-4 py-14 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-4xl text-center">
           <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
             <Badge
               variant="secondary"
-              className="h-7 bg-white px-3 text-sm font-semibold text-blue-700 ring-1 ring-blue-200"
+              className="h-7 rounded border border-[#0F172A]/15 bg-white px-3 text-xs font-semibold text-[#0F172A]"
             >
               무료 AEO·GEO 실측 진단 v2
             </Badge>
             <Badge
               variant="secondary"
-              className="h-7 bg-blue-600 px-3 text-xs font-semibold text-white"
+              className="h-7 rounded bg-[#0F172A] px-3 text-xs font-semibold text-[#E6D3A7]"
             >
               Gemini 4 Neon 연결
             </Badge>
           </div>
-          <h1 className="mb-4 text-3xl font-bold leading-tight text-gray-900 md:text-4xl">
+          <h1 className="mb-4 font-serif text-3xl font-bold leading-tight text-[#0F172A] md:text-4xl">
             AI가 우리 회사를 제대로 읽고 있을까요?
           </h1>
-          <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-gray-600 sm:text-lg">
+          <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-[17px]">
             홈페이지 주소를 입력하면 원본 HTML, Schema.org, AI 크롤러 허용 여부, sitemap·llms.txt,
-            보안·신뢰 7대 영역을 직접 확인하고 <strong className="font-semibold text-gray-900">Gemini 4 Neon</strong>이
+            보안·신뢰 7대 영역을 직접 확인하고 <strong className="font-semibold text-[#0F172A]">Gemini 4 Neon</strong>이
             맞춤 개선안과 바로 쓰는 코드를 만들어드립니다.
           </p>
 
           <form onSubmit={handleSubmit} className="mx-auto max-w-3xl space-y-3">
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex flex-col gap-2.5 sm:flex-row">
               <label htmlFor="diagnose-url" className="sr-only">
                 진단할 홈페이지 주소
               </label>
@@ -350,7 +359,7 @@ export default function DiagnosePage() {
                 placeholder="https://example.com 또는 geo.silronomu.com"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
-                className="min-h-14 flex-1 rounded-full border border-gray-300 bg-white px-6 py-3.5 text-base text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 sm:text-lg"
+                className="min-h-13 flex-1 rounded-md border border-[#0F172A]/25 bg-white px-5 py-3 text-base text-[#0F172A] shadow-xs focus:border-[#0F172A] focus:outline-none sm:text-base"
                 disabled={loading}
               />
               <label htmlFor="diagnose-persona" className="sr-only">
@@ -361,7 +370,7 @@ export default function DiagnosePage() {
                 value={persona}
                 onChange={(e) => setPersona(e.target.value as '' | SuggestedPersona)}
                 disabled={loading}
-                className="min-h-14 rounded-full border border-gray-300 bg-white px-5 py-3.5 text-sm font-medium text-gray-800 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 sm:w-48"
+                className="min-h-13 rounded-md border border-[#0F172A]/25 bg-white px-4 py-3 text-sm font-medium text-[#0F172A] shadow-xs focus:border-[#0F172A] focus:outline-none sm:w-48"
               >
                 {PERSONA_OPTIONS.map((opt) => (
                   <option key={opt.value || 'auto'} value={opt.value}>
@@ -372,13 +381,13 @@ export default function DiagnosePage() {
               <button
                 type="submit"
                 disabled={loading || !url.trim()}
-                className="btn btn-primary min-h-14 shrink-0 px-8 text-base disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-600 sm:text-lg"
+                className="btn btn-primary min-h-13 shrink-0 px-7 text-base disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500"
               >
                 {loading ? '실측 분석 중...' : '무료 진단 시작'}
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs text-gray-600">
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs text-slate-600">
               <span>바로 체험해보기:</span>
               {SAMPLE_SITES.map((sample) => (
                 <button
@@ -389,7 +398,7 @@ export default function DiagnosePage() {
                     setUrl(sample.url);
                     runDiagnosis(sample.url, persona);
                   }}
-                  className="inline-flex min-h-8 items-center rounded-full border border-gray-300 bg-white px-3 font-medium text-gray-700 transition-colors hover:border-blue-500 hover:text-blue-700 disabled:opacity-50"
+                  className="inline-flex min-h-8 items-center rounded border border-[#0F172A]/15 bg-white px-3 font-mono text-xs font-medium text-slate-700 transition-colors hover:border-[#0F172A] hover:text-[#0F172A] disabled:opacity-50"
                 >
                   {sample.label}
                 </button>
@@ -401,12 +410,13 @@ export default function DiagnosePage() {
 
       {/* Pre-diagnosis overview */}
       {!loading && !result && !error && (
-        <section className="mx-auto max-w-5xl px-4 py-12 space-y-10">
+        <section className="mx-auto max-w-5xl space-y-10 px-4 py-14 sm:px-6">
           <div>
-            <h2 className="mb-2 text-center text-2xl font-bold text-gray-900">
+            <p className="eyebrow justify-center mb-2.5">Audit Framework</p>
+            <h2 className="mb-3 text-center font-serif text-2xl font-bold text-[#0F172A]">
               추측 없이 직접 확인하는 7대 실측 + AI 심층 해석
             </h2>
-            <p className="mx-auto mb-8 max-w-2xl text-center text-sm text-gray-600 sm:text-base">
+            <p className="mx-auto mb-10 max-w-2xl text-center text-sm leading-relaxed text-slate-600 sm:text-base">
               검색량이나 순위를 지어내지 않습니다. 공개 웹 서버에서 확인되는 기술·구조·크롤러 신호를
               그대로 측정하고, 확인되지 않는 영역은 미측정으로 구분해 안내합니다.
             </p>
@@ -414,13 +424,13 @@ export default function DiagnosePage() {
               {DIAGNOSTIC_PILLARS.map((pillar) => {
                 const Icon = pillar.icon;
                 return (
-                  <Card key={pillar.title} className="shadow-sm">
-                    <CardContent className="p-5 space-y-2.5">
-                      <span className="flex size-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
-                        <Icon className="size-5" aria-hidden />
+                  <Card key={pillar.title} className="rounded-lg border-[#E2E0D8] bg-white shadow-none">
+                    <CardContent className="space-y-2.5 p-5">
+                      <span className="flex size-10 items-center justify-center rounded-md bg-[#0F172A] text-[#E6D3A7]">
+                        <Icon className="size-4" aria-hidden />
                       </span>
-                      <h3 className="text-base font-bold text-gray-900">{pillar.title}</h3>
-                      <p className="text-sm leading-relaxed text-gray-600">{pillar.desc}</p>
+                      <h3 className="text-sm font-bold text-[#0F172A]">{pillar.title}</h3>
+                      <p className="text-xs leading-relaxed text-slate-600">{pillar.desc}</p>
                     </CardContent>
                   </Card>
                 );
@@ -433,12 +443,12 @@ export default function DiagnosePage() {
       {/* Loading */}
       {loading && (
         <div className="mx-auto max-w-xl px-4 py-16">
-          <Card className="shadow-md">
-            <CardContent className="p-8 text-center space-y-6">
-              <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-blue-100 border-t-blue-600" />
+          <Card className="rounded-lg border-[#0F172A]/15 bg-white shadow-sm">
+            <CardContent className="space-y-6 p-8 text-center">
+              <div className="mx-auto h-11 w-11 animate-spin rounded-full border-3 border-[#E2E0D8] border-t-[#0F172A]" />
               <div>
-                <p className="text-lg font-bold text-gray-900">사이트를 실측 분석하고 있습니다</p>
-                <p className="mt-1 text-sm text-gray-600">
+                <p className="font-serif text-lg font-bold text-[#0F172A]">사이트를 실측 분석하고 있습니다</p>
+                <p className="mt-1 text-sm text-slate-600">
                   HTML, robots.txt, sitemap.xml, llms.txt와 Gemini 4 Neon 심층 분석을 함께 진행합니다.
                 </p>
               </div>
@@ -449,20 +459,20 @@ export default function DiagnosePage() {
                   return (
                     <li
                       key={stepText}
-                      className={`flex items-center gap-2.5 rounded-lg px-3.5 py-2.5 ${
+                      className={`flex items-center gap-2.5 rounded-md px-3.5 py-2.5 ${
                         active
-                          ? 'bg-blue-50 font-semibold text-blue-800'
+                          ? 'border border-[#B5945B]/40 bg-[#FAF8F4] font-semibold text-[#0F172A]'
                           : done
                           ? 'bg-emerald-50/70 text-emerald-800'
-                          : 'bg-gray-50 text-gray-500'
+                          : 'bg-slate-50 text-slate-500'
                       }`}
                     >
                       {done ? (
-                        <CheckCircle2 className="size-4 shrink-0 text-emerald-600" />
+                        <CheckCircle2 className="size-4 shrink-0 text-emerald-700" />
                       ) : active ? (
-                        <Clock className="size-4 shrink-0 animate-pulse text-blue-600" />
+                        <Clock className="size-4 shrink-0 animate-pulse text-[#8C6D36]" />
                       ) : (
-                        <span className="size-4 shrink-0 rounded-full border border-gray-300" />
+                        <span className="size-4 shrink-0 rounded-full border border-slate-300" />
                       )}
                       <span>{stepText}</span>
                     </li>
@@ -897,9 +907,9 @@ export default function DiagnosePage() {
                     <li>• Gemini 4 Neon 기반 예상 질문·개선안·맞춤 코드</li>
                   </ul>
                 </div>
-                <div className="rounded-xl border border-blue-200 bg-blue-50/50 p-4 space-y-2">
-                  <p className="font-bold text-blue-800">정밀 컨설팅에서 추가 실측 (현재 미측정)</p>
-                  <ul className="space-y-1.5 text-gray-700">
+                <div className="rounded-lg border border-[#0F172A]/15 bg-[#FAF8F4] p-4 space-y-2">
+                  <p className="font-bold text-[#0F172A]">정밀 컨설팅에서 추가 실측 (현재 미측정)</p>
+                  <ul className="space-y-1.5 text-slate-700">
                     <li>• ChatGPT · Perplexity · Gemini · AI Overview 실제 추천·인용률</li>
                     <li>• 네이버 AI 브리핑 · Google Search Console 실제 색인 수</li>
                     <li>• 동일 지역·업종 경쟁사 5~10곳과의 AI 답변 점유율 비교</li>
@@ -913,7 +923,7 @@ export default function DiagnosePage() {
 
           {/* Diagnosis-linked Consultation & CTA */}
           <section className="no-print grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-            <Card className="shadow-md">
+            <Card className="rounded-lg border-[#0F172A]/15 bg-white shadow-sm">
               <CardContent className="p-6 sm:p-8">
                 <ConsultationForm
                   key={result.id || result.finalUrl}
@@ -928,30 +938,30 @@ export default function DiagnosePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-blue-200 bg-blue-50/80 shadow-sm">
-              <CardContent className="flex h-full flex-col justify-between p-6 sm:p-8 space-y-6">
+            <Card className="rounded-lg border-[#0F172A] bg-[#0F172A] text-[#FAF8F4] shadow-sm">
+              <CardContent className="flex h-full flex-col justify-between space-y-6 p-6 sm:p-8">
                 <div className="space-y-3">
-                  <Badge className="bg-blue-600 text-white hover:bg-blue-600">
+                  <Badge className="rounded bg-[#B5945B] text-[#0F172A] hover:bg-[#B5945B]">
                     한동노무법인 박실로 노무사
                   </Badge>
-                  <h3 className="text-2xl font-bold text-gray-900">
+                  <h3 className="font-serif text-2xl font-bold text-[#FAF8F4]">
                     직접 상담이 더 편하신가요?
                   </h3>
-                  <p className="text-sm leading-relaxed text-gray-700">
+                  <p className="text-sm leading-relaxed text-slate-300">
                     무료 진단 점수와 URL을 말씀해주시면, 귀사 업종과 지역에서 지금 바로 손대야 할
                     3가지 개선 포인트를 먼저 짚어드립니다.
                   </p>
-                  <ul className="space-y-2 pt-2 text-sm text-gray-700">
+                  <ul className="space-y-2 pt-2 text-sm text-slate-200">
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 className="size-4 text-blue-700" />
+                      <CheckCircle2 className="size-4 text-[#E6D3A7]" />
                       병원·건설·중소기업 실무 맞춤 AEO·GEO 설계
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 className="size-4 text-blue-700" />
+                      <CheckCircle2 className="size-4 text-[#E6D3A7]" />
                       전남광주통합특별시 중심 · 전국 비대면 대응
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 className="size-4 text-blue-700" />
+                      <CheckCircle2 className="size-4 text-[#E6D3A7]" />
                       사내 업무 AI 자동화(AI경영진단) 연계 가능
                     </li>
                   </ul>
@@ -966,10 +976,10 @@ export default function DiagnosePage() {
                   >
                     <KakaoIcon /> 카카오톡으로 바로 상담하기
                   </a>
-                  <a href="tel:062-521-5678" className="btn btn-primary w-full">
+                  <a href="tel:062-521-5678" className="btn btn-gold w-full">
                     <Phone className="size-4" aria-hidden /> 전화 상담 (062-521-5678)
                   </a>
-                  <Link href="/aeo-geo" className="btn btn-secondary w-full">
+                  <Link href="/aeo-geo" className="btn w-full border border-white/20 bg-white/5 text-[#FAF8F4] hover:bg-white/10">
                     AEO·GEO 최적화 패키지 보기
                   </Link>
                 </div>

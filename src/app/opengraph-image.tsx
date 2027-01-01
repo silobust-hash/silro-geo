@@ -16,74 +16,86 @@ export default async function Image() {
           alignItems: 'flex-start',
           justifyContent: 'center',
           padding: '80px',
-          background: 'linear-gradient(135deg, #dbeafe 0%, #ffffff 50%, #ede9fe 100%)',
+          background: '#0F172A',
           fontFamily: 'sans-serif',
+          position: 'relative',
+          borderTop: '8px solid #B5945B',
         }}
       >
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '16px',
-            marginBottom: '32px',
+            gap: '18px',
+            marginBottom: '34px',
           }}
         >
           <div
             style={{
-              width: '64px',
-              height: '64px',
-              background: '#3b82f6',
-              borderRadius: '16px',
+              width: '62px',
+              height: '62px',
+              background: '#1E293B',
+              border: '2px solid #B5945B',
+              borderRadius: '8px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: 'white',
-              fontSize: '36px',
+              color: '#E6D3A7',
+              fontSize: '26px',
               fontWeight: 700,
+              letterSpacing: '0.06em',
             }}
           >
-            S
+            SG
           </div>
-          <span style={{ fontSize: '40px', fontWeight: 700, color: '#0f172a' }}>
-            SilroGEO
-          </span>
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <span style={{ fontSize: '36px', fontWeight: 700, color: '#FAF8F4', lineHeight: 1.1 }}>
+              SilroGEO
+            </span>
+            <span style={{ fontSize: '15px', color: '#B5945B', letterSpacing: '0.16em', marginTop: '4px' }}>
+              HANDONG AI ADVISORY
+            </span>
+          </div>
         </div>
         <div
           style={{
-            fontSize: '72px',
-            fontWeight: 800,
-            color: '#0f172a',
-            lineHeight: 1.15,
-            marginBottom: '24px',
+            fontSize: '58px',
+            fontWeight: 700,
+            color: '#FAF8F4',
+            lineHeight: 1.22,
+            marginBottom: '26px',
             display: 'flex',
             flexDirection: 'column',
           }}
         >
-          <span>AI에게 일을 맡기고,</span>
-          <span>AI에게 더 자주 추천받게.</span>
+          <span>AI 검색에서 먼저 추천받고,</span>
+          <span>기업의 일하는 방식을 표준화합니다.</span>
         </div>
         <div
           style={{
-            fontSize: '28px',
-            color: '#475569',
+            fontSize: '24px',
+            color: '#CBD5E1',
             display: 'flex',
-            gap: '20px',
+            gap: '18px',
+            alignItems: 'center',
           }}
         >
           <span>AI경영진단 컨설팅</span>
-          <span style={{ color: '#cbd5e1' }}>·</span>
+          <span style={{ color: '#B5945B' }}>·</span>
           <span>AEO/GEO 최적화</span>
+          <span style={{ color: '#B5945B' }}>·</span>
+          <span>병원·건설·중소기업</span>
         </div>
         <div
           style={{
             position: 'absolute',
-            bottom: '60px',
+            bottom: '56px',
             left: '80px',
-            fontSize: '24px',
-            color: '#64748b',
+            fontSize: '22px',
+            color: '#E6D3A7',
           }}
         >
-          한동노무법인 · 대표 공인노무사 박실로
+          한동노무법인 · 대표 공인노무사 박실로 · 062-521-5678
         </div>
       </div>
     ),

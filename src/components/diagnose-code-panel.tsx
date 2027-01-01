@@ -47,14 +47,16 @@ export function DiagnoseCodePanel({ result }: { result: DiagnosisResult }) {
   };
 
   return (
-    <Card className="shadow-sm">
-      <CardContent className="p-6 space-y-4">
+    <Card className="rounded-lg border-[#0F172A]/12 bg-white shadow-none">
+      <CardContent className="space-y-4 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <Code2 className="size-5 text-blue-700" aria-hidden />
+          <div className="flex items-center gap-2.5">
+            <span className="flex size-9 items-center justify-center rounded-md bg-[#0F172A] text-[#E6D3A7]">
+              <Code2 className="size-4" aria-hidden />
+            </span>
             <div>
-              <h3 className="text-lg font-bold text-gray-900">바로 적용할 맞춤 개선 코드</h3>
-              <p className="text-xs text-gray-600">
+              <h3 className="font-serif text-lg font-bold text-[#0F172A]">바로 적용할 맞춤 개선 코드</h3>
+              <p className="text-xs text-slate-600">
                 진단된 도메인({result.displayDomain})과 업종에 맞춰 생성한 시작 템플릿입니다.
               </p>
             </div>
@@ -62,15 +64,15 @@ export function DiagnoseCodePanel({ result }: { result: DiagnosisResult }) {
           <button
             type="button"
             onClick={handleCopy}
-            className="no-print inline-flex min-h-10 items-center gap-1.5 rounded-full bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700"
+            className="no-print inline-flex min-h-10 items-center gap-1.5 rounded-md bg-[#0F172A] px-4 text-sm font-semibold text-[#FAF8F4] transition-colors hover:bg-[#1E293B]"
           >
             {copied ? (
               <>
-                <Check className="size-4" /> 복사 완료
+                <Check className="size-4 text-[#E6D3A7]" /> 복사 완료
               </>
             ) : (
               <>
-                <Copy className="size-4" /> 코드 복사
+                <Copy className="size-4 text-[#E6D3A7]" /> 코드 복사
               </>
             )}
           </button>
@@ -85,10 +87,10 @@ export function DiagnoseCodePanel({ result }: { result: DiagnosisResult }) {
                 setTab(key);
                 setCopied(false);
               }}
-              className={`min-h-10 rounded-full px-4 text-sm font-semibold transition-colors ${
+              className={`min-h-10 rounded-md px-4 text-sm font-semibold transition-colors ${
                 tab === key
-                  ? 'bg-gray-900 text-white'
-                  : 'border border-gray-300 bg-white text-gray-700 hover:border-blue-500 hover:text-blue-700'
+                  ? 'bg-[#0F172A] text-[#FAF8F4]'
+                  : 'border border-[#0F172A]/20 bg-white text-slate-700 hover:border-[#0F172A] hover:text-[#0F172A]'
               }`}
             >
               {snippets[key].label}

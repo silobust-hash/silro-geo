@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="bg-gray-50 py-16 px-4">
-      <article className="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm p-8 md:p-12 prose prose-sm md:prose-base prose-headings:font-bold prose-headings:text-gray-900">
-        <h1 className="text-2xl md:text-3xl font-bold mb-2">개인정보처리방침</h1>
-        <p className="text-sm text-gray-500 mb-8">시행일 : 2026년 4월 8일</p>
+    <div className="bg-[#FAF8F4] px-4 py-16 text-[#0F172A]">
+      <article className="prose prose-sm md:prose-base mx-auto max-w-3xl rounded-lg border border-[#E2E0D8] bg-white p-8 shadow-none md:p-12 prose-headings:font-bold prose-headings:text-[#0F172A]">
+        <h1 className="mb-2 font-serif text-2xl font-bold md:text-3xl">개인정보처리방침</h1>
+        <p className="mb-8 text-sm text-slate-500">시행일 : 2026년 4월 8일</p>
 
         <p className="text-gray-700 leading-relaxed mb-6">
           한동노무법인(이하 &ldquo;법인&rdquo;)은 개인정보 보호법 제30조에 따라 정보주체의 개인정보를 보호하고

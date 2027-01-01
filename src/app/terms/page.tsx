@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="bg-gray-50 py-16 px-4">
-      <article className="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm p-8 md:p-12">
-        <h1 className="text-2xl md:text-3xl font-bold mb-2">서비스 이용약관</h1>
-        <p className="text-sm text-gray-500 mb-8">시행일 : 2026년 4월 8일</p>
+    <div className="bg-[#FAF8F4] px-4 py-16 text-[#0F172A]">
+      <article className="mx-auto max-w-3xl rounded-lg border border-[#E2E0D8] bg-white p-8 shadow-none md:p-12">
+        <h1 className="mb-2 font-serif text-2xl font-bold text-[#0F172A] md:text-3xl">서비스 이용약관</h1>
+        <p className="mb-8 text-sm text-slate-500">시행일 : 2026년 4월 8일</p>
 
         <h2 className="text-lg font-bold mt-8 mb-3">제1조 (목적)</h2>
         <p className="text-gray-700 leading-relaxed">

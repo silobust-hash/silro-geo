@@ -47,30 +47,30 @@ export function DiagnoseRadar({ result }: { result: DiagnosisResult }) {
     <div className="h-64 w-full sm:h-72">
       <ResponsiveContainer width="100%" height="100%">
         <RadarChart cx="50%" cy="50%" outerRadius="72%" data={data}>
-          <PolarGrid stroke="#e5e7eb" />
+          <PolarGrid stroke="#E2E0D8" />
           <PolarAngleAxis
             dataKey="subject"
-            tick={{ fill: '#374151', fontSize: 12, fontWeight: 500 }}
+            tick={{ fill: '#0F172A', fontSize: 12, fontWeight: 500 }}
           />
           <PolarRadiusAxis
             angle={90}
             domain={[0, 100]}
-            tick={{ fill: '#6b7280', fontSize: 10 }}
+            tick={{ fill: '#64748B', fontSize: 10 }}
             tickCount={5}
           />
           <Radar
             name="달성률(%)"
             dataKey="pct"
-            stroke="#2563eb"
-            fill="#3b82f6"
-            fillOpacity={0.22}
+            stroke="#0F172A"
+            fill="#B5945B"
+            fillOpacity={0.28}
             strokeWidth={2}
           />
           <Tooltip
             formatter={(value) => [`${value}%`, '영역 달성률']}
             contentStyle={{
-              borderRadius: '0.75rem',
-              borderColor: '#e5e7eb',
+              borderRadius: '0.5rem',
+              borderColor: '#E2E0D8',
               fontSize: '0.875rem',
             }}
           />
