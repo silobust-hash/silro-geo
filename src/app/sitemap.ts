@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 const PRIMARY_SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://xn--hc0b21et01ao2a.com'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://geo.silronomu.com'
 ).replace(/\/+$/, '');
 const LAST_MODIFIED = new Date('2027-01-01T00:00:00.000Z');
 

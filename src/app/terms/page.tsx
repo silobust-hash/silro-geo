@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-const PAGE_URL = 'https://xn--hc0b21et01ao2a.com/terms';
+const PAGE_URL = 'https://geo.silronomu.com/terms';
 
 export const metadata: Metadata = {
   title: '이용약관',

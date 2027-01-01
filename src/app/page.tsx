@@ -6,7 +6,7 @@ import { ConsultationForm } from '@/components/consultation-form';
 import { KakaoIcon } from '@/components/kakao-icon';
 import { Building2, HardHat, Hospital, Mail, MapPin, Phone, Search } from 'lucide-react';
 
-const SITE_URL = 'https://xn--hc0b21et01ao2a.com';
+const SITE_URL = 'https://geo.silronomu.com';
 const SITE_TITLE = 'SilroGEO | 박실로 노무사의 AI 검색노출·업무화';
 const SITE_DESCRIPTION =
   '박실로 공인노무사가 운영하는 AEO·GEO·AI경영진단 전문 사이트. 전국 기업을 대상으로 AI 검색 노출과 업무 자동화를 진단·설계·구축하며, 광주·전남·전북·제주 지역의 실무 맥락을 함께 다룹니다.';

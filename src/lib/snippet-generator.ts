@@ -166,7 +166,7 @@ export function generateMarkdownSummary(result: DiagnosisResult): string {
       : []),
     '',
     '> 본 결과는 공개 HTML·robots.txt·sitemap.xml·llms.txt·응답 헤더 실측 기반입니다. 실제 ChatGPT·Gemini·Perplexity 답변 인용률과 Google/Naver 색인 수는 정밀 컨설팅에서 별도 실측합니다.',
-    '> 진단 출처: SilroGEO (https://전남광주.com/diagnose)',
+    '> 진단 출처: SilroGEO (https://geo.silronomu.com/diagnose)',
   ];
 
   return lines.join('\n');

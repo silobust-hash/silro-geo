@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://xn--hc0b21et01ao2a.com"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://geo.silronomu.com"
 ).replace(/\/+$/, "");
 const SITE_TITLE = "SilroGEO | 박실로 노무사의 AI 검색노출·업무화";
 const SITE_DESCRIPTION =

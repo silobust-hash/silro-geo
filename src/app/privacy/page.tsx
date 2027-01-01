@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-const PAGE_URL = 'https://xn--hc0b21et01ao2a.com/privacy';
+const PAGE_URL = 'https://geo.silronomu.com/privacy';
 
 export const metadata: Metadata = {
   title: '개인정보처리방침',

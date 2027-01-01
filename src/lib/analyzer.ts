@@ -22,7 +22,7 @@ import type {
   SuggestedPersona,
 } from './types';
 
-const BOT_UA = 'Mozilla/5.0 (compatible; SilroGEO-Analyzer/2.0; +https://xn--hc0b21et01ao2a.com/diagnose)';
+const BOT_UA = 'Mozilla/5.0 (compatible; SilroGEO-Analyzer/2.0; +https://geo.silronomu.com/diagnose)';
 const BROWSER_FALLBACK_UA =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 

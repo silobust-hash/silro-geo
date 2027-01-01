@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 const PRIMARY_SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://xn--hc0b21et01ao2a.com'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://geo.silronomu.com'
 ).replace(/\/+$/, '');
 
 export default function robots(): MetadataRoute.Robots {

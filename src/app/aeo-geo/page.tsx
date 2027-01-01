@@ -5,7 +5,7 @@ import { KakaoIcon } from '@/components/kakao-icon';
 import { Phone } from 'lucide-react';
 import Link from 'next/link';
 
-const PAGE_URL = 'https://xn--hc0b21et01ao2a.com/aeo-geo';
+const PAGE_URL = 'https://geo.silronomu.com/aeo-geo';
 const PAGE_TITLE = 'AEO·GEO 최적화';
 const PAGE_DESCRIPTION =
   'ChatGPT·Gemini·Perplexity 등 AI 검색에서 기업이 더 정확히 이해되고 인용되도록 콘텐츠와 구조화 데이터를 진단·개선합니다.';

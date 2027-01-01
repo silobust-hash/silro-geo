@@ -7,7 +7,7 @@ import { KakaoIcon } from '@/components/kakao-icon';
 import { Building2, Phone, Search } from 'lucide-react';
 import { PERSONAS, PERSONA_LIST, type PersonaKey } from '@/lib/personas';
 
-const SITE_URL = 'https://xn--hc0b21et01ao2a.com';
+const SITE_URL = 'https://geo.silronomu.com';
 
 const COLOR_MAP = {
   rose: {

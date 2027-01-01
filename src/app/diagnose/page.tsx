@@ -41,7 +41,7 @@ import {
 } from 'lucide-react';
 
 const SAMPLE_SITES = [
-  { label: '전남광주.com', url: 'https://전남광주.com' },
+  { label: 'geo.silronomu.com', url: 'https://geo.silronomu.com' },
   { label: 'silronomu.com', url: 'https://silronomu.com' },
   { label: 'ai-nomusa.kr', url: 'https://ai-nomusa.kr' },
 ];
@@ -347,7 +347,7 @@ export default function DiagnosePage() {
               <input
                 id="diagnose-url"
                 type="text"
-                placeholder="https://example.com 또는 전남광주.com"
+                placeholder="https://example.com 또는 geo.silronomu.com"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 className="min-h-14 flex-1 rounded-full border border-gray-300 bg-white px-6 py-3.5 text-base text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 sm:text-lg"
