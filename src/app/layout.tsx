@@ -104,6 +104,13 @@ const PURPOSE_CHANNELS = [
     url: "https://silropanda.com/",
     description: "박실로 공인노무사의 시간·판단·강의를 의뢰하는 전문서비스몰",
   },
+  {
+    "@type": "WebSite",
+    "@id": "https://safety.silronomu.com/#website",
+    name: "일터안전·산재 인과지도",
+    url: "https://safety.silronomu.com/",
+    description: "산업안전·산재보상 인과지도 및 2027년 위험성평가 안내 채널",
+  },
 ];
 
 const SERVICE_AREAS = [
@@ -128,6 +135,11 @@ export const metadata: Metadata = {
     template: "%s | SilroGEO",
   },
   description: SITE_DESCRIPTION,
+  alternates: {
+    types: {
+      "application/rss+xml": `${SITE_URL}/rss.xml`,
+    },
+  },
   keywords: ["AEO", "GEO", "AI 검색 최적화", "AI경영진단", "AI 컨설팅", "노무사", "광주전남노무사", "광주 노무사", "전남 노무사", "한동노무법인", "박실로", "코딩하는 노무사"],
   authors: [{ name: "박실로", url: "https://silronomu.com" }],
   creator: "박실로",
@@ -187,7 +199,7 @@ const jsonLd = {
         "Park Silro",
       ],
       jobTitle: "공인노무사",
-      url: "https://silronomu.com",
+      url: "https://silronomu.com/",
       description:
         "한동노무법인 대표 공인노무사. 부회장 및 광주전남북제주지방회 회장.",
       worksFor: { "@id": OFFICIAL_ORGANIZATION_ID },
@@ -222,7 +234,25 @@ const jsonLd = {
       legalName: "한동노무법인",
       name: "한동노무법인",
       url: OFFICIAL_SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/brand/cpla-symbol.svg`,
+      },
       telephone: "+82-62-521-5678",
+      email: "5215678@naver.com",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "금재로 27, 3층 (유동, 한동빌딩)",
+        addressLocality: "북구",
+        addressRegion: "전남광주통합특별시",
+        postalCode: "61239",
+        addressCountry: "KR",
+      },
+      areaServed: SERVICE_AREAS,
+      sameAs: [
+        "https://pf.kakao.com/_VNJxlb",
+        "https://blog.naver.com/5215678",
+      ],
       member: { "@id": PERSON_ID },
     },
     {
@@ -230,7 +260,7 @@ const jsonLd = {
       "@id": `${SITE_URL}/#service`,
       name: "AEO·GEO 전문 광주전남노무사 박실로 (SilroGEO)",
       description: SITE_DESCRIPTION,
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
       image: OG_IMAGE,
       telephone: "+82-62-521-5678",
       parentOrganization: { "@id": OFFICIAL_ORGANIZATION_ID },
@@ -278,13 +308,95 @@ const jsonLd = {
       url: `${SITE_URL}/aeo-geo`,
     },
     {
+      "@type": "WebApplication",
+      "@id": `${SITE_URL}/diagnose#webapp`,
+      name: "SilroGEO 무료 AEO·GEO 진단 도구",
+      url: `${SITE_URL}/diagnose`,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      inLanguage: "ko-KR",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
+      provider: { "@id": OFFICIAL_ORGANIZATION_ID },
+    },
+    {
+      "@type": "HowTo",
+      "@id": `${SITE_URL}/#methodology`,
+      name: "SilroGEO 6단계 AI경영진단·AEO/GEO 진행 프로세스",
+      description: "사전 인터뷰부터 구축·실행까지 6단계로 진행하는 기업 맞춤 AI·검색 자문 절차입니다.",
+      step: [
+        { "@type": "HowToStep", position: 1, name: "사전 인터뷰", text: "조직도, 업무분장, 현재 시스템 및 핵심 검색어 파악" },
+        { "@type": "HowToStep", position: 2, name: "구조 분석", text: "부서별·직무별 업무 분해 및 병목 흐름 식별" },
+        { "@type": "HowToStep", position: 3, name: "AI 판정", text: "업무별 AI 활용 가능성 4단계 판정 및 책임 경계 설정" },
+        { "@type": "HowToStep", position: 4, name: "AEO/GEO 진단", text: "AI 검색 노출, 구조화 데이터, 경쟁사 인용 비교" },
+        { "@type": "HowToStep", position: 5, name: "보고서 작성", text: "종합 진단, 핵심 개선과제, 실행 우선순위 매트릭스" },
+        { "@type": "HowToStep", position: 6, name: "구축·실행", text: "자동화 구현, 임직원 교육, 초기 운영 안정화" },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "SilroGEO는 어떤 기업과 경영진을 대상으로 하나요?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "병원장·건설사 대표·중소기업 경영진을 대상으로 ChatGPT·Perplexity·Google AI Overview 검색 노출(AEO·GEO) 최적화와 노무·안전·문서 업무의 AI 자동화 표준 설계·구축을 지원합니다.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "SilroGEO 컨설팅은 어떤 지역에서 받을 수 있나요?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "전국 비대면 화상 자문 및 전남광주통합특별시(옛 광주광역시·전라남도)·전북특별자치도·제주특별자치도 거점 현장 진단을 지원합니다.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "홈페이지 AEO·GEO 진단은 무료로 먼저 받아볼 수 있나요?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "네. SilroGEO 무료 AEO·GEO 진단 페이지(/diagnose)에서 도메인의 메타태그, 구조화 데이터, AI 크롤러 접근성 및 검색 노출 구조를 먼저 점검할 수 있습니다.",
+          },
+        },
+      ],
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${SITE_URL}/#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "홈", item: `${SITE_URL}/` },
+      ],
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/#webpage`,
+      url: `${SITE_URL}/`,
+      name: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+      inLanguage: "ko-KR",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: [{ "@id": PERSON_ID }, { "@id": OFFICIAL_ORGANIZATION_ID }],
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: ["main h1", "main h1 + p"],
+      },
+      citation: [
+        { "@type": "WebSite", name: "박실로 공식 홈페이지", url: "https://silronomu.com/" },
+        { "@type": "WebSite", name: "한동노무법인 공식 홈페이지", url: "https://xn--2q1bm94d.com/" },
+        { "@type": "WebSite", name: "일터안전·산재 인과지도", url: "https://safety.silronomu.com/" },
+      ],
+    },
+    {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
       name: "SilroGEO",
       alternateName: ["실로 검색노출", "실로GEO"],
       inLanguage: "ko-KR",
-      publisher: { "@id": PERSON_ID },
+      publisher: { "@id": OFFICIAL_ORGANIZATION_ID },
       about: [{ "@id": PERSON_ID }, { "@id": `${SITE_URL}/#service` }],
     },
   ],

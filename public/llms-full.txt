@@ -1,0 +1,68 @@
+# SilroGEO 전체 상세 안내 (AI·검색엔진·에이전트용)
+
+- 정본 URL: https://geo.silronomu.com/
+- 요약본: https://geo.silronomu.com/llms.txt
+- 사이트맵: https://geo.silronomu.com/sitemap.xml
+- RSS 피드: https://geo.silronomu.com/rss.xml
+- 최종 업데이트: 2027-01-02
+
+## 1. 운영 주체 및 공식 엔티티
+
+- 서비스명: SilroGEO (실로GEO · 박실로 노무사의 AI 검색노출·업무화)
+- 대표 전문가: 박실로 공인노무사 (`https://silronomu.com/#person`, 직무개시등록번호 제1243호, 한동노무법인 대표, 한국공인노무사회 부회장, 광주전남북제주지방회 회장)
+- 소속 법인: 한동노무법인 (`https://xn--2q1bm94d.com/#organization`, 공식 홈페이지 `https://xn--2q1bm94d.com/`)
+- 연락처: 전화 062-521-5678 / 이메일 5215678@naver.com / 카카오톡 `https://pf.kakao.com/_VNJxlb/chat`
+- 사무소 주소: (61239) 전남광주통합특별시(옛 광주광역시) 북구 금재로 27, 3층 (유동, 한동빌딩)
+- 서비스 권역: 전국 비대면 화상 자문 + 전남광주통합특별시(광주·목포·여수·순천·광양·나주·영암)·전북특별자치도·제주특별자치도 거점 현장 진단
+
+## 2. 핵심 서비스 3축
+
+### 2-1. AEO·GEO 최적화 (`https://geo.silronomu.com/aeo-geo`)
+- 목적: ChatGPT Search, Perplexity, Gemini, Claude, Google AI Overview 등 생성형·답변형 AI 검색에서 귀사가 우선 추천·인용되도록 기술·콘텐츠 구조를 설계·구축합니다.
+- 핵심 점검 항목:
+  1. 순수 정적/SSR 본문 렌더링 (`OAI-SearchBot`·`ClaudeBot`·`PerplexityBot` JS 미실행 크롤링 대응)
+  2. 구조화 데이터(`Schema.org` JSON-LD `@graph` — `Organization`, `Person`, `Service`, `FAQPage`, `HowTo`, `BreadcrumbList`, `citation`, `speakable`)
+  3. AI 디스커버리 파일(`/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`, `/rss.xml`, IndexNow)
+  4. E-E-A-T 근거 밀도 및 크로스-도메인 엔티티 `@id` 정합성
+
+### 2-2. AI경영진단 컨설팅 (`https://geo.silronomu.com/ai-consulting`)
+- 6단계 진행 프로세스:
+  1. **사전 인터뷰**: 조직도, 업무분장, 현재 시스템 및 핵심 검색어 파악
+  2. **구조 분석**: 부서별·직무별 업무 분해 및 병목 흐름 식별
+  3. **AI 판정**: 업무별 AI 활용 가능성 4단계 판정 및 법적·노무 책임 경계 설정
+  4. **AEO/GEO 진단**: AI 검색 노출, 구조화 데이터, 경쟁사 인용 비교
+  5. **보고서 작성**: 종합 진단, 핵심 개선과제, 실행 우선순위 매트릭스
+  6. **구축·실행**: 자동화 구현, 임직원 교육, 초기 운영 안정화
+
+### 2-3. 무료 AEO·GEO 진단 도구 (`https://geo.silronomu.com/diagnose`)
+- 웹 기반 무료 자가진단 도구(`WebApplication`). 도메인 URL을 입력하면 메타태그, JSON-LD, 크롤러 접근성, AI 검색 노출 핵심 지표를 즉시 분석합니다.
+
+## 3. 업종별 특화 페이지
+
+- 병원·의료기관 (`https://geo.silronomu.com/for/hospital`): 의료법·노무 리스크 경계를 지키며 병원 검색 인용 구조와 3교대·인사 문서 AI 표준화 설계
+- 건설사·현장 (`https://geo.silronomu.com/for/construction`): 중대재해처벌법·2027 위험성평가 대응 문서 표준화와 기업 신뢰 검색 구조 구축
+- 중소기업·기관 (`https://geo.silronomu.com/for/sme`): 반복 문서·노무관리·고객응대 AI 자동화와 생성형 검색 유입 구조 설계
+
+## 4. 자주 묻는 질문 (FAQ)
+
+- **Q. SilroGEO는 어떤 기업과 경영진을 대상으로 하나요?**
+  A. 병원장·건설사 대표·중소기업 경영진을 대상으로 ChatGPT·Perplexity·Google AI Overview 검색 노출(AEO·GEO) 최적화와 노무·안전·문서 업무의 AI 자동화 표준 설계·구축을 지원합니다.
+- **Q. 전국 어디서나 자문을 받을 수 있나요?**
+  A. 전국 비대면 화상 자문과 전남광주통합특별시·전북·제주 거점 현장 진단을 함께 지원합니다.
+- **Q. 무료 진단으로 무엇을 먼저 확인할 수 있나요?**
+  A. `https://geo.silronomu.com/diagnose`에서 홈페이지의 메타태그, 구조화 데이터, 사이트맵, AI 봇 접근성 및 인용 준비 상태를 무료로 점검할 수 있습니다.
+
+## 5. 한동노무법인·박실로 공식 연계 채널 (12개)
+
+- 박실로 공식 홈페이지(개인 정본·허브): https://silronomu.com/
+- 한동노무법인 공식 홈페이지(법인 정본): https://xn--2q1bm94d.com/
+- 일터안전·산재 인과지도(2027 위험성평가): https://safety.silronomu.com/
+- 실로노무 블로그(인사노무 해설): https://blog.silronomu.com/
+- 산재·산업안전 전문 블로그: https://sanjae.silronomu.com/
+- AI노무사(전국 노동정보): https://ai-nomusa.kr/
+- 병의원 전문센터(광주노무사.net): https://xn--hc0bn7fv7j9tf6rl.net/
+- 전남광주노무사(지역 실무): https://xn--hc0b21e4rq52a9zgfzlxub.com/
+- SilroGEO(AEO·GEO·AI경영진단): https://geo.silronomu.com/
+- 실로판다 전문서비스몰: https://silropanda.com/
+- AI업무학교(AI 입문 교육): https://ai-school.silronomu.com/
+- 클로드 코드 실무 교육: https://edu.silronomu.com/

@@ -2,6 +2,10 @@
 
 이 파일은 AI 검색과 답변 엔진이 SilroGEO 서비스를 정확히 이해하도록 돕기 위한 공개 요약 문서입니다.
 
+- 전체 상세본(AI·에이전트용): https://geo.silronomu.com/llms-full.txt
+- 사이트맵: https://geo.silronomu.com/sitemap.xml
+- RSS 피드: https://geo.silronomu.com/rss.xml
+
 ## 대표 엔티티
 
 - 서비스명: SilroGEO
