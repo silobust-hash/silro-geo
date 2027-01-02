@@ -150,6 +150,7 @@ export const metadata: Metadata = {
       "naver-site-verification": [
         "a1c71b53782eb2001b5e94d982c013f01a294ebe",
         "bdac910d69b43c86080f76ec632189c4b0c13d90",
+        "90107aa6bdf2a2930c9d3905e82c62bc9f92bf61",
       ],
       ...(BING_VERIFICATION ? { "msvalidate.01": BING_VERIFICATION } : {}),
     },
